@@ -13,7 +13,7 @@ type AppState = {
   bills: Bill[]; purchases: Purchase[]; goals: Goal[];
 };
 
-const today = new Date("2026-07-28T12:00:00");
+const today = new Date("2026-08-03T12:00:00");
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const addDays = (date: string, days: number) => {
   const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() + days); return iso(d);
@@ -30,25 +30,21 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 
 const seed: AppState = {
   weekStartsOn: 1,
-  selectedWeek: "2026-07-27",
-  cash: 2305,
-  income: 1138.75,
+  selectedWeek: "2026-08-03",
+  cash: 1800,
+  income: 950,
   bills: [
-    { id: "b1", biller: "SCE", amount: 911.13, due: "2026-07-28", frequency: "Monthly", installments: 1 },
-    { id: "b2", biller: "State Farm", amount: 180, due: "2026-07-30", frequency: "Monthly", installments: 1 },
-    { id: "b3", biller: "Sales tax", amount: 1327, due: "2026-07-31", frequency: "Quarterly", allocationStart: "2026-07-06", installments: 4 },
-    { id: "b4", biller: "Rent", amount: 1350, due: "2026-08-01", frequency: "Monthly", installments: 1 },
-    { id: "b5", biller: "WM", amount: 68.56, due: "2026-08-21", frequency: "Monthly", installments: 1 },
-    { id: "b6", biller: "SESAC", amount: 198, due: "2027-01-01", frequency: "Biannual", allocationStart: "2026-12-07", installments: 4 },
+    { id: "b1", biller: "Studio rent", amount: 720, due: "2026-08-05", frequency: "Monthly", installments: 1 },
+    { id: "b2", biller: "Electric service", amount: 86, due: "2026-08-07", frequency: "Monthly", installments: 1 },
+    { id: "b3", biller: "Business license", amount: 240, due: "2026-09-30", frequency: "Yearly", allocationStart: "2026-08-03", installments: 8 },
   ],
   purchases: [
-    { id: "p1", what: "Printer ink", amount: 46.25, date: "2026-07-29", installments: 1 },
-    { id: "p2", what: "RSD stock order", amount: 1300, date: "2026-08-14", allocationStart: "2026-07-27", installments: 3 },
+    { id: "p1", what: "Packing supplies", amount: 42.5, date: "2026-08-04", installments: 1 },
+    { id: "p2", what: "Seasonal inventory", amount: 600, date: "2026-08-28", allocationStart: "2026-08-03", installments: 4 },
   ],
   goals: [
-    { id: "g1", name: "Business credit card", current: 4280, target: 7500, updated: "2026-07-24", kind: "debt" },
-    { id: "g2", name: "Tax reserve", current: 3700, target: 6000, updated: "2026-07-21", kind: "saving" },
-    { id: "g3", name: "Emergency fund", current: 1950, target: 10000, updated: "2026-07-15", kind: "saving" },
+    { id: "g1", name: "Equipment balance", current: 1250, target: 3000, updated: "2026-08-01", kind: "debt" },
+    { id: "g2", name: "Tax reserve", current: 900, target: 2500, updated: "2026-08-01", kind: "saving" },
   ],
 };
 

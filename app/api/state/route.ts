@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 
 const seed = {
-  weekStartsOn: 1, selectedWeek: "2026-07-27", cash: 2305, income: 1138.75,
+  weekStartsOn: 1, selectedWeek: "2026-08-03", cash: 1800, income: 950,
   bills: [], purchases: [], goals: []
 };
 
